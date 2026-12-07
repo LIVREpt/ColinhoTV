@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Colinho TV - Analista de Repetidas Entrevistas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Bungee&family=Titan+One&family=VT323&display=swap" rel="stylesheet">
+<style id="css">
+:root{
+  --blue:#0010b8; --navy:#000044; --pink:#ff1fcf; --cyan:#00f0ff; --yellow:#fff200; --lime:#39ff14; --orange:#ff8a00; --white:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --navy:#000044; } }
+:root[data-theme="dark"]{ --navy:#000044; }
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0; color:var(--white); background-color:var(--navy);
+  background-image:
+    radial-gradient(circle at 10px 10px, #ffffff 1.2px, transparent 2px),
+    radial-gradient(circle at 34px 30px, var(--yellow) 1px, transparent 2px),
+    radial-gradient(circle at 22px 46px, var(--cyan) 1px, transparent 2px),
+    linear-gradient(135deg, #000044 0%, #1a0066 50%, #000044 100%);
+  background-size:52px 52px,52px 52px,52px 52px,100% 100%;
+  background-attachment:fixed;
+  font-family:Verdana, Tahoma, "Trebuchet MS", sans-serif;
+  font-size:16px; line-height:1.55;
+  overflow-x:hidden;
+}
+.wrap{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+.marquee{overflow:hidden;white-space:nowrap;border-top:3px ridge var(--yellow);border-bottom:3px ridge var(--yellow);background:#000;color:var(--lime);font-family:"VT323",monospace;font-size:24px;padding:2px 0}
+.marquee span{display:inline-block;padding-left:100%;animation:scroll 22s linear infinite}
+@keyframes scroll{to{transform:translateX(-100%)}}
+
+h1.logo{
+  margin:22px 0 0; text-align:center; font-family:"Bungee Shade","Bungee",Impact,sans-serif; font-weight:400;
+  font-size:clamp(64px,17vw,150px); line-height:1; letter-spacing:.02em;
+  background:linear-gradient(90deg,var(--pink),var(--yellow),var(--lime),var(--cyan),var(--pink));
+  background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:rainbow 4s linear infinite; filter:drop-shadow(4px 4px 0 #000);
+}
+h1.logo .lc{font-size:.68em}
+h1.logo .bug{display:inline-block;vertical-align:top;margin:.12em 0 0 .1em;padding:.1em .22em .06em;font-family:"Bungee",Impact,sans-serif;font-size:.2em;line-height:1;letter-spacing:.04em;color:#fff;-webkit-text-fill-color:#fff;background:rgba(255,255,255,.14);border:.09em solid rgba(255,255,255,.9);border-radius:.28em;opacity:.82;text-shadow:0 0 .25em rgba(0,0,0,.6)}
+.sub .ini{font-family:"Bungee Shade","Bungee",Impact,sans-serif;font-size:1.6em;line-height:1;color:var(--lime);text-shadow:3px 3px 0 var(--blue),-1px -1px 0 #000;vertical-align:-.1em}
+@keyframes rainbow{to{background-position:300% 0}}
+.sub{
+  text-align:center;font-family:"Bungee",Impact,sans-serif;font-size:clamp(16px,4vw,26px);color:var(--yellow);
+  text-shadow:3px 3px 0 var(--pink),-1px -1px 0 #000;margin:6px 0 20px;
+}
+.intro{
+  background:#000;color:var(--lime);border:5px ridge var(--pink);padding:14px 20px;max-width:680px;margin:0 auto 34px;
+  font-family:"VT323",monospace;font-size:clamp(20px,4.2vw,25px);line-height:1.25;text-align:center;
+  box-shadow:0 0 0 4px #000,0 0 22px var(--pink);text-shadow:0 0 6px rgba(57,255,20,.6);
+}
+.intro p{margin:0;text-wrap:pretty}
+
+.stage{text-align:center}
+.tv-frame{
+  position:relative;display:block;width:min(600px,100%);padding:12px;margin:0 auto;
+  background:repeating-linear-gradient(45deg,var(--yellow) 0 12px,var(--pink) 12px 24px);
+  animation:frameflash 1.2s steps(2) infinite;border:4px solid #000;
+}
+@keyframes frameflash{50%{background:repeating-linear-gradient(45deg,var(--pink) 0 12px,var(--cyan) 12px 24px)}}
+.tv{position:relative;border:4px inset #c0c0c0;background:#071a5c;line-height:0;overflow:hidden}
+.tv canvas{display:block;width:100%;height:auto;aspect-ratio:200/120;image-rendering:pixelated;image-rendering:crisp-edges}
+.tv .live{position:absolute;top:4%;left:3%;line-height:1;font-family:"VT323",monospace;font-size:clamp(14px,3.4vw,22px);background:#e00020;color:#fff;padding:2px 7px;border:2px solid #fff;letter-spacing:.05em}
+.tv .live b{animation:blink 1s steps(1) infinite;font-weight:400}
+.tv .bubble{position:absolute;top:6%;right:4%;line-height:1;font-family:"VT323",monospace;font-size:clamp(15px,3.6vw,24px);background:#fff;color:#000;padding:4px 9px;border:3px solid #000;box-shadow:3px 3px 0 #000;white-space:nowrap}
+.tv .bubble::after{content:"";position:absolute;bottom:-11px;right:26%;border:8px solid transparent;border-top-color:#000;border-bottom:0}
+.tv .lower{position:absolute;left:0;right:0;bottom:0;display:flex;line-height:1.05;font-family:"Bungee",Impact,sans-serif;font-size:clamp(11px,2.7vw,17px);text-align:left}
+.tv .lower .tag{background:var(--yellow);color:#000;padding:5px 8px}
+.tv .lower .txt{flex:1;background:var(--blue);color:#fff;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.star{position:absolute;font-size:34px;animation:spin 2.4s linear infinite;text-shadow:0 0 8px var(--yellow);line-height:1}
+.star.a{top:-22px;left:-22px}.star.b{top:-22px;right:-22px;animation-duration:3s}.star.c{bottom:-22px;left:-22px;animation-duration:3.4s}.star.d{bottom:-22px;right:-22px;animation-duration:2s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.name{
+  font-family:"Bungee",Impact,sans-serif;font-size:clamp(34px,8vw,58px);margin:22px 0 10px;color:var(--cyan);
+  text-shadow:4px 4px 0 var(--blue),6px 6px 0 #000;
+}
+.panel{
+  margin:18px auto;max-width:680px;background:#000;border:5px ridge var(--cyan);padding:14px 10px 18px;
+  box-shadow:0 0 0 4px #000,0 0 22px var(--cyan);
+}
+.lbl{text-align:center;font-family:"VT323",monospace;font-size:clamp(24px,5vw,30px);color:var(--lime);line-height:1.1;margin-bottom:8px}
+.odo{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px}
+.unit{display:flex;flex-direction:column;align-items:center}
+.digits{display:flex;gap:3px}
+.dg{
+  font-family:"VT323",monospace;font-size:clamp(44px,10vw,74px);line-height:1;color:var(--yellow);
+  background:linear-gradient(#222 0 48%,#000 48% 52%,#222 52%);border:2px solid #555;border-radius:4px;
+  padding:2px 6px;min-width:.9em;text-align:center;text-shadow:0 0 10px var(--orange);
+}
+.ulbl{font-family:"VT323",monospace;font-size:22px;color:var(--cyan);margin-top:2px}
+.total{font-family:"Bungee",Impact,sans-serif;font-size:clamp(60px,15vw,110px);line-height:1;color:var(--pink);text-shadow:4px 4px 0 var(--yellow),8px 8px 0 #000;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,2vw,20px);margin:34px auto 10px;max-width:720px}
+.crib{flex:1 1 0;max-width:220px;text-align:center}
+.crib svg{width:100%;height:auto;display:block;overflow:visible}
+.crib .medal{font-size:clamp(30px,7vw,48px);line-height:1;display:block;margin-bottom:4px;animation:spin 3s linear infinite}
+.crib .mname{font-family:"Bungee",Impact,sans-serif;font-size:clamp(13px,3.2vw,20px);margin-top:8px;color:var(--yellow);text-shadow:2px 2px 0 #000;word-break:break-word}
+.crib.p1 .mname{font-size:clamp(15px,3.8vw,24px);color:var(--lime)}
+.crib .mcount{font-family:"VT323",monospace;font-size:clamp(26px,6vw,40px);line-height:1;color:#fff}
+
+hr.rainbow{height:10px;border:0;margin:46px 0 30px;background:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,magenta,red);background-size:200% 100%;animation:rainbow 3s linear infinite}
+
+.apar{max-width:760px;margin:0 auto}
+h2.podh{margin:38px 0 -10px !important}
+.cta .ercbtn{display:inline-block;width:1.8em;height:1.8em;vertical-align:middle;margin:-.3em .15em 0}
+.apar h2,.cta h2,h2.podh{text-align:center;font-family:"Bungee",Impact,sans-serif;font-weight:400;font-size:clamp(24px,6vw,40px);color:var(--yellow);text-shadow:3px 3px 0 var(--pink),-1px -1px 0 #000;margin:0 0 16px;line-height:1.15}
+.tscroll{overflow-x:auto;border:5px ridge var(--yellow);box-shadow:0 0 0 4px #000,0 0 22px var(--yellow);background:#fff}
+.apar table{width:100%;border-collapse:collapse;color:#000;font-size:15px}
+.apar th{position:sticky;top:0;background:var(--blue);color:var(--yellow);font-family:"VT323",monospace;font-size:22px;font-weight:400;text-align:left;padding:6px 10px;border:2px solid #000}
+.apar td{padding:6px 10px;border:2px solid #000;vertical-align:top}
+.apar tr:nth-child(even) td{background:#e8ecff}
+.apar td.num,.apar td.dt{font-family:"VT323",monospace;font-size:20px;white-space:nowrap;line-height:1.1}
+.apar td.num{text-align:right;color:var(--blue)}
+.apar td.cn{font-weight:700;white-space:nowrap}
+
+/* call to action ERC */
+.cta{max-width:760px;margin:0 auto}
+.cta .box{background:#000;border:5px ridge var(--lime);box-shadow:0 0 0 4px #000,0 0 26px var(--lime);padding:18px 18px 22px}
+.cta .lead{font-family:"VT323",monospace;font-size:clamp(21px,4.4vw,26px);line-height:1.2;color:var(--lime);text-align:center;margin:0 0 14px;text-wrap:pretty}
+.cta ol{margin:0 0 14px;padding-left:1.4em;color:#fff;font-size:15px}
+.cta ol li{margin:4px 0}
+.cta ol b{color:var(--yellow)}
+.cta textarea{width:100%;min-height:300px;resize:vertical;font-family:Verdana,Tahoma,sans-serif;font-size:14px;line-height:1.5;color:#000;background:#fffde0;border:4px inset #c0c0c0;padding:10px}
+.cta .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+.cta .btn{display:inline-block;font-family:"Bungee",Impact,sans-serif;font-size:clamp(15px,3.6vw,20px);line-height:1.1;text-decoration:none;cursor:pointer;padding:12px 18px;border:4px outset #c0c0c0;color:#000;background:var(--yellow);box-shadow:5px 5px 0 var(--pink)}
+.cta .btn:active{border-style:inset;transform:translate(2px,2px);box-shadow:3px 3px 0 var(--pink)}
+.cta .btn.go{background:var(--lime);animation:pulse 1.2s ease-in-out infinite}
+.cta .ok{text-align:center;font-family:"VT323",monospace;font-size:22px;color:var(--cyan);min-height:1.2em;margin-top:10px}
+.cta .fine{font-size:13px;color:#bbb;text-align:center;margin:12px 0 0}
+.cta .fine a{color:var(--cyan)}
+
+/* admin */
+.admbtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;font-size:26px;width:56px;height:56px;border-radius:50%;border:4px outset #c0c0c0;background:var(--lime);cursor:pointer;display:none}
+.admbtn.on{display:block}
+.adm{position:fixed;inset:0;z-index:30;background:rgba(0,0,40,.85);display:none;overflow:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 12px calc(20px + env(safe-area-inset-bottom,0px))}
+.adm.open{display:block}
+.adm .box{max-width:620px;margin:0 auto;background:#c0c0c0;color:#000;border:4px outset #fff;font-family:Tahoma,Verdana,sans-serif;font-size:14px}
+.adm .tb{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:700;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.adm .tb button{font-weight:700;width:26px;height:22px;padding:0}
+.adm section{padding:10px 12px;border-bottom:2px groove #fff}
+.adm h3{margin:0 0 8px;font-size:15px}
+.adm label{display:block;margin:6px 0 2px}
+.adm input,.adm select,.adm button{font:inherit}
+.adm input[type=text],.adm input[type=number],.adm input[type=datetime-local],.adm select{width:100%;padding:4px;border:2px inset #fff;background:#fff}
+.adm button{background:#c0c0c0;border:3px outset #fff;padding:5px 12px;cursor:pointer;margin:8px 6px 0 0}
+.adm button:active{border-style:inset}
+.adm button.big{background:var(--lime);font-weight:700;font-size:16px}
+.adm .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr) minmax(0,1.3fr);gap:4px 6px;align-items:center}
+.adm .log{max-height:160px;overflow:auto;background:#fff;border:2px inset #fff;padding:4px 6px;font-size:13px}
+.adm .msg{padding:8px 12px;font-weight:700;min-height:1em}
+
+:focus-visible{outline:3px dashed var(--lime);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important}
+  .marquee span{padding-left:0}
+}
+@media (max-width:520px){
+  .apar table{font-size:13px}
+  .apar td,.apar th{padding:5px 5px}
+  .apar th{font-size:18px}
+  .apar td.num,.apar td.dt{font-size:16px}
+  .apar td.cn{white-space:normal}
+  .adm .grid{grid-template-columns:1fr 1fr;}
+  .cta .box{padding:14px 10px 18px}
+  .cta textarea{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="dados.js"></script>
+<script id="app">
+(function(){
+var HEAD = '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>Colinho TV - Analista de Repetidas Entrevistas</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Bungee&family=Titan+One&family=VT323&display=swap" rel="stylesheet">\n';
+var CSS = document.getElementById('css').textContent;
+var APP = document.getElementById('app').textContent;
+var S = (function(D){
+  var iv=(D&&D.entrevistas||[]).map(function(e,i){return {n:i+1,date:e.data,canal:e.canal,prog:e.programa||''};});
+  function grupo(c){c=String(c||'').toLowerCase().trim();
+    if(c.indexOf('cnn')===0) return 'CNN Portugal';
+    if(c.indexOf('sic')===0) return 'SIC';
+    if(c.indexOf('rtp')===0) return 'RTP 1';
+    if(c==='now') return 'NOW';
+    if(c==='cmtv') return 'CMTV';
+    if(c==='tvi') return 'TVI';
+    return String(c).toUpperCase();}
+  var cnt={},ordem=[];
+  iv.forEach(function(e){var g=grupo(e.canal);if(!(g in cnt)){cnt[g]=0;ordem.push(g);}cnt[g]++;});
+  var media=ordem.map(function(g){return {name:g,count:cnt[g]};}).sort(function(a,b){return b.count-a.count;});
+  var datas=iv.map(function(e){return e.date;}).sort();
+  var ultima=datas.length?datas[datas.length-1]+'T'+((D&&D.horaUltima)||'21:00')+':00':'';
+  return {total:iv.length,last:ultima,media:media,interviews:iv,log:[]};
+})(window.DADOS);
+var root = document.getElementById('root');
+var ERC_URL = 'https://www.erc.pt/pt/portal-das-participacoes/';
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pad(n,l){n=String(n);while(n.length<l)n='0'+n;return n;}
+function diffParts(iso){
+  if(!iso) return null;
+  var ms = Date.now() - new Date(iso).getTime(); if(ms<0) ms=0;
+  var s=Math.floor(ms/1000);
+  return {d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+}
+function digits(str){return str.split('').map(function(c){return '<span class="dg">'+c+'</span>';}).join('');}
+function ptDate(iso){var p=String(iso||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:String(iso||'');}
+
+function cribSVG(rank){
+  var legs = rank===1?70:rank===2?42:20;
+  var fill = rank===1?'#fff200':rank===2?'#00f0ff':'#ff8a00';
+  var W=200, top=20, box=110, H=top+box+legs+10;
+  var bars='';
+  for(var x=28;x<=172;x+=16){bars+='<rect x="'+(x-3)+'" y="'+(top+14)+'" width="6" height="'+(box-26)+'" rx="3" fill="#fff" stroke="#000" stroke-width="2"/>';}
+  return '<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+
+    '<rect x="10" y="'+top+'" width="12" height="'+(box+legs)+'" rx="5" fill="'+fill+'" stroke="#000" stroke-width="3"/>'+
+    '<rect x="178" y="'+top+'" width="12" height="'+(box+legs)+'" rx="5" fill="'+fill+'" stroke="#000" stroke-width="3"/>'+
+    '<circle cx="16" cy="'+(top-4)+'" r="9" fill="#ff1fcf" stroke="#000" stroke-width="3"/>'+
+    '<circle cx="184" cy="'+(top-4)+'" r="9" fill="#ff1fcf" stroke="#000" stroke-width="3"/>'+
+    '<path d="M22 '+(top+62)+' q20 -22 44 -6 q18 -18 40 0 q22 -18 42 0 q18 -16 30 0 v'+(box-62)+' h-156z" fill="#ff9ee6" stroke="#000" stroke-width="3"/>'+
+    '<path d="M36 '+(top+70)+' h128 M36 '+(top+84)+' h128" stroke="#fff" stroke-width="4" stroke-dasharray="6 6"/>'+
+    bars+
+    '<rect x="16" y="'+(top+6)+'" width="168" height="12" rx="6" fill="'+fill+'" stroke="#000" stroke-width="3"/>'+
+    '<rect x="16" y="'+(top+box-14)+'" width="168" height="14" rx="6" fill="'+fill+'" stroke="#000" stroke-width="3"/>'+
+    '<circle cx="16" cy="'+(top+box+legs)+'" r="8" fill="#39ff14" stroke="#000" stroke-width="3"/>'+
+    '<circle cx="184" cy="'+(top+box+legs)+'" r="8" fill="#39ff14" stroke="#000" stroke-width="3"/>'+
+  '</svg>';
+}
+
+/* ---------- estúdio em pixel art ---------- */
+var studioTimer=null;
+function startStudio(){
+  var cv=document.getElementById('studio'); if(!cv) return;
+  var g=cv.getContext('2d'); if(!g) return;
+  var W=200,H=120;
+  function r(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h);}
+  // luzes da cidade (fixas, cintilam)
+  var seed=7; function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  var lights=[], cols=['#ffd24a','#ffe98a','#ff6ad5','#7ff3ff','#ffffff','#ff9a3c'];
+  for(var i=0;i<130;i++){lights.push({x:Math.floor(rnd()*200),y:30+Math.floor(rnd()*30),c:cols[Math.floor(rnd()*cols.length)],p:rnd()});}
+  var sky=[]; var bx=0; while(bx<200){var bw=6+Math.floor(rnd()*12), bh=6+Math.floor(rnd()*20); sky.push([bx,60-bh,bw,bh]); bx+=bw+1;}
+
+  function bg(t){
+    r(0,0,W,H,'#04103f');
+    // ecrãs de fundo
+    for(var y=6;y<64;y++){var k=(y-6)/58; r(0,y,W,1, k<.5?'#0a2a9a':'#0b2280');}
+    r(0,6,W,1,'#1d4bd6'); r(0,63,W,1,'#020a30');
+    for(var s=0;s<sky.length;s++){var b=sky[s]; r(b[0],b[1],b[2],b[3],'#06124a');}
+    for(var i=0;i<lights.length;i++){var L=lights[i]; var on=((t*0.17+L.p*10)%3)>0.6; if(on) r(L.x,L.y,1,1,L.c);}
+    // reflexo/brilho dos ecrãs
+    r(30,10,2,50,'rgba(120,170,255,.18)'); r(110,10,2,50,'rgba(120,170,255,.18)');
+    // divisórias dos ecrãs
+    r(66,6,2,58,'#020a30'); r(134,6,2,58,'#020a30');
+    // chão
+    r(0,64,W,56,'#141a38'); r(0,64,W,2,'#2ae0ff'); r(0,66,W,1,'#1a7fa8');
+    for(var x=0;x<W;x+=12) r(x,96,6,1,'#1f2750');
+  }
+  function camera(t){
+    var sw=Math.round(Math.sin(t*0.15)*2);
+    r(150+sw,0,3,8,'#111'); // braço da grua
+    r(138+sw,7,26,9,'#0d0d0d'); r(140+sw,8,22,7,'#1c1c1c');
+    r(132+sw,9,7,5,'#0d0d0d'); r(133+sw,10,2,3,'#3b6dff');
+    r(162+sw,10,6,2,'#0d0d0d');
+    r(145+sw,16,2,2,(Math.floor(t/3)%2)?'#ff2030':'#600'); // tally
+    r(160+sw,16,10,1,'#111'); r(169+sw,16,1,6,'#111'); // cabo
+  }
+  function chair(x,y){r(x,y,7,26,'#2b2f3a'); r(x+1,y+1,5,24,'#3a404f'); r(x+1,y+1,1,24,'#4b5266');}
+  function desk(t){
+    var glow=['#38d6ff','#46e2ff','#5aeaff','#46e2ff'][Math.floor(t/2)%4];
+    // tampo
+    r(14,70,172,2,'#ffffff'); r(12,72,176,3,'#eef3f9'); r(12,75,176,2,'#b6c4d6');
+    // frente curva
+    r(52,77,96,20,'#e7edf5'); r(54,79,92,16,'#d5deea');
+    r(58,81,84,12,glow); r(58,81,84,2,'#bff6ff');
+    r(52,97,96,2,'#9fb0c6');
+    // pés laterais
+    r(16,77,8,22,'#e7edf5'); r(18,77,2,22,'#ffffff'); r(176,77,8,22,'#e7edf5'); r(178,77,2,22,'#ffffff');
+    r(12,99,16,3,'#8fa1b8'); r(172,99,16,3,'#8fa1b8');
+    // reflexo no chão
+    r(58,100,84,2,'rgba(70,226,255,.25)');
+  }
+  function papers(x,y){r(x,y,12,2,'#ffffff'); r(x+1,y-1,10,1,'#f2f2f2'); r(x+2,y,7,1,'#cfd6e0');}
+
+  // jornalista 1 (fato cinzento, óculos), virado para a direita
+  function journo1(x,y,t){
+    var nod=(Math.floor(t/4)%3===0)?1:0;
+    chair(x-6,y+10);
+    var hy=y+nod;
+    r(x+1,hy,9,3,'#7b7b80'); r(x,hy+2,2,5,'#7b7b80');           // cabelo grisalho
+    r(x+2,hy+3,8,8,'#e6b38c'); r(x+10,hy+6,1,2,'#e6b38c');       // cara + nariz
+    r(x+5,hy+5,5,1,'#111'); r(x+5,hy+5,1,2,'#111'); r(x+9,hy+5,1,2,'#111'); // óculos
+    r(x+7,hy+6,1,1,'#222');
+    r(x+6,hy+9,3,1,'#8a4a3a');
+    r(x+2,hy+6,1,2,'#c98f6a');                                    // orelha
+    r(x+4,y+11,4,2,'#e6b38c');                                    // pescoço
+    r(x-1,y+13,14,22,'#8d8f99'); r(x,y+14,1,20,'#a3a6b1');        // casaco
+    r(x+5,y+13,4,4,'#ffffff'); r(x+6,y+14,2,9,'#3a4a7a');          // camisa + gravata
+    var pen=Math.floor(t/2)%2;                                     // mão a escrever
+    r(x+9,y+20,8,4,'#8d8f99'); r(x+16,y+20-pen,4,4,'#e6b38c'); r(x+19,y+17-pen,1,4,'#222');
+  }
+  // jornalista 2 (cabelo comprido, blazer rosa), virada para a direita
+  function journo2(x,y,t){
+    var blink=(t%14)===0;
+    chair(x-6,y+10);
+    r(x,y,10,4,'#3b2416'); r(x-1,y+2,3,14,'#3b2416');             // cabelo
+    r(x+2,y+3,8,8,'#f0c29c'); r(x+10,y+6,1,2,'#f0c29c');
+    r(x+2,y+3,5,2,'#3b2416');                                     // franja
+    r(x+7,y+6,1,blink?1:2,'#111');
+    r(x+6,y+9,3,1,'#c0404f');
+    r(x+4,y+11,4,2,'#f0c29c');
+    r(x-1,y+13,13,22,'#d0306a'); r(x+4,y+13,4,4,'#fff');            // blazer
+    var mic=Math.floor(t/5)%2;
+    r(x+9,y+17,6,4,'#d0306a'); r(x+14,y+16-mic,4,4,'#f0c29c');      // braço + mão
+    r(x+18,y+14-mic,2,6,'#222'); r(x+18,y+12-mic,3,3,'#555');       // microfone
+  }
+  // entrevistado (cabelo escuro, fato escuro, gravata vermelha), virado para a esquerda
+  function guest(x,y,t){
+    var ph=Math.floor(t/2)%4;                     // ciclo do gesto
+    var talk=(t%3)!==0;
+    chair(x+12,y+10);
+    r(x+2,y-1,11,4,'#22150c'); r(x+11,y+1,3,6,'#22150c'); r(x+3,y+2,4,1,'#22150c'); // cabelo
+    r(x+2,y+3,10,9,'#e3ad85'); r(x+1,y+6,1,2,'#e3ad85');                          // cara + nariz
+    r(x+3,y+5,3,1,'#22150c');                                                     // sobrancelha franzida
+    r(x+4,y+6,1,1,'#111');
+    r(x+10,y+6,1,3,'#c48c66');                                                     // orelha
+    if(talk){r(x+3,y+9,3,2,'#5a1a1a');} else {r(x+3,y+9,3,1,'#7a3a2a');}          // boca
+    r(x+5,y+12,4,2,'#e3ad85');
+    r(x-1,y+14,16,22,'#14161f'); r(x+14,y+15,1,20,'#262a38');                     // fato
+    r(x+4,y+14,5,5,'#ffffff'); r(x+6,y+15,2,11,'#c4122f'); r(x+6,y+15,2,1,'#e0203f'); // camisa + gravata
+    // braço do gesto (punho no ar)
+    var arm=[
+      [[x-4,y+8,4,10],[x-6,y+3,5,6]],
+      [[x-5,y+11,5,7],[x-9,y+7,5,5]],
+      [[x-8,y+16,9,4],[x-13,y+15,5,5]],
+      [[x-5,y+11,5,7],[x-9,y+7,5,5]]
+    ][ph];
+    r(arm[0][0],arm[0][1],arm[0][2],arm[0][3],'#14161f');
+    r(arm[1][0],arm[1][1],arm[1][2],arm[1][3],'#e3ad85'); r(arm[1][0],arm[1][1],arm[1][2],1,'#c48c66');
+    r(arm[0][0],arm[0][1]+arm[0][3]-1,arm[0][2],1,'#ffffff');                      // punho da camisa
+    // outra mão pousada na mesa
+    r(x+10,y+30,6,3,'#14161f'); r(x+8,y+31,4,3,'#e3ad85');
+    // linhas de "ação"
+    if(ph===0){ r(x-9,y+2,2,1,'#fff200'); r(x-8,y-1,1,2,'#fff200'); r(x-3,y,1,2,'#fff200'); }
+  }
+
+  var t=0;
+  function frame(){
+    bg(t); camera(t);
+    journo2(30,40,t); journo1(58,38,t);
+    guest(136,36,t);
+    desk(t);
+    papers(70,69); papers(150,69); papers(36,69);
+    r(102,66,4,4,'#cfe9ff'); r(103,64,2,2,'#cfe9ff'); // copo de água
+    t++;
+  }
+  frame();
+  var bub=document.getElementById('bubble');
+  var lines=['blá blá blá…','BLÁ BLÁ BLÁ!','…e mais blá.','blá. blá. BLÁ.'];
+  if(!REDUCED){
+    if(studioTimer) clearInterval(studioTimer);
+    studioTimer=setInterval(function(){frame(); if(bub && t%10===0){bub.textContent=lines[(t/10)%lines.length];}},160);
+  }
+}
+
+/* ---------- texto da queixa ---------- */
+function complaintText(){
+  var iv=(S.interviews||[]).slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date));});
+  var chans=(S.media||[]).map(function(m){return m.name;});
+  var first=iv.length?new Date(iv[0].date):null, lastD=iv.length?new Date(iv[iv.length-1].date):null;
+  var weeks=(first&&lastD)?Math.max(1,Math.round((lastD-first)/(7*864e5))):0;
+  var rate = weeks && S.total/weeks>=1 ? 'mais de uma entrevista por semana' : 'praticamente uma entrevista por semana';
+  var cutoff=Date.now()-30*864e5;
+  var recent=iv.filter(function(e){return new Date(e.date).getTime()>=cutoff;});
+  var t='';
+  t+='Ao cuidado da ERC,\n\n';
+  t+='Venho apresentar uma participação sobre a exposição televisiva desproporcionada que vem sendo concedida a André Ventura, presidente do partido Chega, sob a forma de entrevistas.\n\n';
+  t+='Desde janeiro de 2026, André Ventura foi entrevistado pelo menos '+S.total+' vezes em televisão ('+chans.join(', ')+'). Isto corresponde a '+rate+', quase sempre em formato de entrevista individual.\n\n';
+  if(recent.length){
+    t+='Só nos últimos 30 dias, foram emitidas as seguintes entrevistas:\n';
+    recent.forEach(function(e){t+='- '+ptDate(e.date)+' — '+e.canal+'\n';});
+    t+='\n';
+  }
+  t+='Esta frequência é altamente desproporcional no tratamento dado aos restantes líderes partidários e põe em causa o pluralismo político que os operadores de televisão estão obrigados a assegurar, e cuja garantia compete à ERC.\n\n';
+  t+='Assim, solicito que a ERC:\n\n';
+  t+='1. Analise o tempo e o número de entrevistas concedidas aos vários líderes partidários pelos operadores referidos ao longo de 2026;\n\n';
+  t+='2. Se pronuncie sobre o tratamento discriminatório e desproporcional da cobertura televisiva a favor do deputado André Ventura.\n\n\n';
+  t+='Com os melhores cumprimentos,\n[O teu nome]';
+  return t;
+}
+
+function render(){
+  var media = S.media.slice().sort(function(a,b){return b.count-a.count;}).slice(0,3);
+  var order = [1,0,2];
+  var medals = ['🥇','🥈','🥉'];
+  var pod = order.map(function(i){
+    var m=media[i]; if(!m) return '';
+    return '<div class="crib p'+(i+1)+'"><span class="medal">'+medals[i]+'</span>'+cribSVG(i+1)+
+      '<div class="mname">'+esc(m.name)+'</div><div class="mcount">'+m.count+'</div></div>';
+  }).join('');
+
+  var iv = (S.interviews||[]).slice().sort(function(a,b){return (a.n||0)-(b.n||0);});
+  var lastIv = iv.length?iv[iv.length-1]:null;
+  var trs = iv.map(function(e){
+    return '<tr><td class="num">'+esc(e.n)+'</td><td class="dt">'+esc(ptDate(e.date))+'</td><td class="cn">'+esc(e.canal)+'</td><td>'+esc(e.prog||'')+'</td></tr>';
+  }).join('');
+  var table = iv.length ? '<hr class="rainbow"><section class="apar" aria-labelledby="apar-h"><h2 id="apar-h">📼 Todas as aparições</h2><div class="tscroll"><table><thead><tr><th scope="col">N.º</th><th scope="col">Data</th><th scope="col">Canal</th><th scope="col">Programa</th></tr></thead><tbody>'+trs+'</tbody></table></div></section>' : '';
+
+  var chans=(S.media||[]).map(function(m){return m.name;}).join(', ');
+  var cta = '<hr class="rainbow"><section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">📣 Também achas que isto não é normal?<br>Faz queixa à ERC!</h2>'+
+    '<div class="box">'+
+      '<p class="lead">A ERC é quem fiscaliza o pluralismo nas televisões. Cada queixa conta: quantas mais chegarem, mais difícil é ignorar o padrão. Demora 3 minutos.</p>'+
+      '<ol>'+
+        '<li><b>Copia</b> o texto abaixo (podes editá-lo à vontade e assinar com o teu nome).</li>'+
+        '<li><b>Abre</b> o formulário de participações da ERC. Basta consentires à Política de Privacidade do site e carregares no botão <svg class="ercbtn" viewBox="0 0 64 64" role="img" aria-label="botão redondo com seta para baixo"><circle cx="32" cy="32" r="22" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.5"/><circle cx="32" cy="32" r="15" fill="#ececec"/><path d="M32 24v15M26.5 33.5 32 39l5.5-5.5" fill="none" stroke="#e2353b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>.</li>'+
+        '<li>No passo dos órgãos de comunicação social, indica: <b>'+esc(chans)+'</b>.</li>'+
+        '<li><b>Cola</b> o texto na descrição da participação e envia.</li>'+
+      '</ol>'+
+      '<label for="qtxt" class="lbl" style="display:block;margin-bottom:6px">✉️ Texto da queixa</label>'+
+      '<textarea id="qtxt" spellcheck="false">'+esc(complaintText())+'</textarea>'+
+      '<div class="btns">'+
+        '<button type="button" class="btn" id="qcopy">📋 Copiar texto</button>'+
+        '<a class="btn go" href="'+ERC_URL+'" target="_blank" rel="noopener">📝 Fazer queixa na ERC</a>'+
+      '</div>'+
+      '<div class="ok" id="qok" aria-live="polite"></div>'+
+      '<p class="fine">A ERC pede nome, morada, n.º de CC e email para identificar quem participa, e as participações devem ser enviadas até 30 dias depois dos factos — por isso a lista acima mostra sempre as entrevistas mais recentes. Em alternativa, podes enviar o texto para <a href="mailto:info@erc.pt?subject='+encodeURIComponent('Participação: pluralismo nas entrevistas televisivas')+'">info@erc.pt</a>.</p>'+
+    '</div></section>';
+
+  root.innerHTML =
+    '<div class="marquee" aria-hidden="true"><span>★ AndRE ★ Analista de Repetidas Entrevistas ★ AndRE ★ Analista de Repetidas Entrevistas ★ AndRE ★ Analista de Repetidas Entrevistas ★</span></div>'+
+    '<div class="wrap">'+
+      '<h1 class="logo" aria-label="Colinho TV">C<span class="lc">olinho</span><span class="bug" aria-hidden="true">TV</span></h1>'+
+      '<div class="sub"><span class="ini">AN</span>alista <span class="ini">d</span>e <span class="ini">R</span>epetidas <span class="ini">E</span>ntrevistas</div>'+
+      '<div class="intro"><p>Se André Ventura parece estar quase todos os dias a dar uma Grande Entrevista nas televisões… é porque está. Fazemos a contagem do favorito mediático dos media portugueses, apenas porque nos recusamos a achar tudo isto&nbsp;normal.</p></div>'+
+      '<div class="stage">'+
+        '<div class="tv-frame"><div class="tv">'+
+          '<canvas id="studio" width="200" height="120" role="img" aria-label="Ilustração animada em pixel art: André Ventura sentado numa mesa de estúdio de televisão, de punho no ar, a ser entrevistado por dois jornalistas"></canvas>'+
+          '<div class="live" aria-hidden="true"><b>●</b> EM DIRETO</div>'+
+          '<div class="bubble" id="bubble" aria-hidden="true">blá blá blá…</div>'+
+          '<div class="lower" aria-hidden="true"><span class="tag">GRANDE ENTREVISTA</span><span class="txt">N.º '+S.total+(lastIv?' · '+esc(lastIv.canal):'')+'</span></div>'+
+        '</div><span class="star a">⭐</span><span class="star b">✨</span><span class="star c">✨</span><span class="star d">⭐</span></div>'+
+        '<div class="name">André Ventura</div>'+
+        '<div class="panel"><div class="lbl"><span class="blink">●</span> Não dá uma entrevista há...</div><div class="odo" id="odo"></div></div>'+
+        '<div class="panel"><div class="lbl">Total de entrevistas em 2026</div><div class="total">'+S.total+'</div></div>'+
+        '<h2 class="podh">Pódio do colinho</h2>'+
+        '<div class="podium">'+pod+'</div>'+
+      '</div>'+
+      table+
+      cta+
+    '</div>';
+  startStudio();
+  wireCTA();
+  tick();
+}
+
+function wireCTA(){
+  var b=document.getElementById('qcopy'), ta=document.getElementById('qtxt'), ok=document.getElementById('qok');
+  if(!b||!ta) return;
+  b.onclick=function(){
+    function done(){ok.textContent='✔ Copiado! Agora é só colar no formulário da ERC.';}
+    function fallback(){ta.focus();ta.select();try{document.execCommand('copy');done();}catch(e){ok.textContent='Seleciona o texto e copia com Ctrl+C / Cmd+C.';}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done,fallback);} else fallback();
+  };
+}
+
+function tick(){
+  var odo=document.getElementById('odo');
+  var p=diffParts(S.last);
+  if(odo && p){
+    var dStr = pad(p.d, p.d>99?3:2);
+    odo.innerHTML =
+      '<div class="unit"><div class="digits">'+digits(dStr)+'</div><div class="ulbl">dias</div></div>'+
+      '<div class="unit"><div class="digits">'+digits(pad(p.h,2))+'</div><div class="ulbl">horas</div></div>'+
+      '<div class="unit"><div class="digits">'+digits(pad(p.m,2))+'</div><div class="ulbl">min</div></div>'+
+      '<div class="unit"><div class="digits">'+digits(pad(p.s,2))+'</div><div class="ulbl">seg</div></div>';
+  }
+}
+
+render();
+setInterval(tick,1000);
+
+/* ---------- gestão ---------- */
+function buildDoc(state){
+  var json = JSON.stringify(state).replace(/</g,'\\u003c');
+  return '<!doctype html>\n<html lang="pt">\n<head>\n'+HEAD+'<style id="css">'+CSS+'</style>\n</head>\n<body>\n<div id="root"></div>\n'+
+    '<script id="state" type="application/json">'+json+'<\/script>\n'+
+    '<script id="app">'+APP+'<\/script>\n</body>\n</html>\n';
+}
+function nowLocal(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16);}
+function isoToLocal(iso){return iso?String(iso).slice(0,16):'';}
+
+function setupAdmin(art){
+  var btn=document.createElement('button');
+  btn.className='admbtn on'; btn.type='button'; btn.title='Gestão'; btn.setAttribute('aria-label','Gestão'); btn.textContent='⚙️';
+  var ov=document.createElement('div'); ov.className='adm';
+  document.body.appendChild(btn); document.body.appendChild(ov);
+  var draft=JSON.parse(JSON.stringify(S));
+
+  function mediaOpts(){return draft.media.map(function(m){return '<option>'+esc(m.name)+'</option>';}).join('')+'<option value="__new">+ Outro meio…</option>';}
+  function draw(){
+    ov.innerHTML='<div class="box" role="dialog" aria-label="Gestão">'+
+      '<div class="tb"><span>⚙️ Gestão Colinho TV</span><button type="button" id="ax" aria-label="Fechar">×</button></div>'+
+      '<section><h3>📺 Nova entrevista (reset ao contador)</h3>'+
+        '<label for="am">Meio</label><select id="am">'+mediaOpts()+'</select>'+
+        '<div id="anw" style="display:none"><label for="an">Nome do novo meio</label><input type="text" id="an"></div>'+
+        '<label for="ap">Programa</label><input type="text" id="ap" value="Entrevista">'+
+        '<label for="ad">Data e hora</label><input type="datetime-local" id="ad" value="'+nowLocal()+'">'+
+        '<button type="button" class="big" id="aadd">➕ Registar e publicar</button>'+
+        '<button type="button" id="aundo"'+(draft.log.length?'':' disabled')+'>↩️ Anular último registo</button>'+
+      '</section>'+
+      '<section><h3>🔢 Números de André Ventura</h3>'+
+        '<label for="at">Total de entrevistas</label><input type="number" min="0" id="at" value="'+draft.total+'">'+
+        '<label for="al">Última entrevista</label><input type="datetime-local" id="al" value="'+isoToLocal(draft.last)+'">'+
+        '<label>Contagem por meio</label><div class="grid">'+
+        draft.media.map(function(m,i){return '<input type="text" data-mn="'+i+'" value="'+esc(m.name)+'" aria-label="Meio"><input type="number" min="0" data-mc="'+i+'" value="'+m.count+'" aria-label="Entrevistas"><button type="button" data-md="'+i+'" style="margin:0">Remover</button>';}).join('')+
+        '</div></section>'+
+      '<section><button type="button" class="big" id="asave">💾 Guardar alterações e publicar</button></section>'+
+      '<section><h3>📜 Registos</h3><div class="log">'+
+        (draft.log.length?draft.log.slice().reverse().map(function(e){return esc(e.date.replace('T',' '))+' — '+esc(e.media);}).join('<br>'):'—')+
+      '</div></section>'+
+      '<div class="msg" id="amsg" aria-live="polite"></div>'+
+    '</div>';
+    wire();
+  }
+  function msg(t){var m=document.getElementById('amsg');if(m)m.textContent=t;}
+  function readForm(){
+    var t=document.getElementById('at'); draft.total=Math.max(0,parseInt(t.value,10)||0);
+    var l=document.getElementById('al').value; if(l) draft.last=l+':00';
+    ov.querySelectorAll('[data-mn]').forEach(function(el){draft.media[+el.dataset.mn].name=el.value.trim()||draft.media[+el.dataset.mn].name;});
+    ov.querySelectorAll('[data-mc]').forEach(function(el){draft.media[+el.dataset.mc].count=Math.max(0,parseInt(el.value,10)||0);});
+  }
+  function publish(){
+    msg('A publicar…');
+    ov.querySelectorAll('button').forEach(function(b){b.disabled=true;});
+    art.publish(buildDoc(draft)).then(function(){msg('Publicado ✔');}).catch(function(e){
+      var c=e&&e.code;
+      if(c==='conflict'){msg('Houve outra alteração entretanto — a página vai recarregar.');return;}
+      if(c==='not_writer'||c==='not_granted'||c==='consent_required'||c==='not_declared'||c==='capability_disabled'){btn.remove();ov.remove();return;}
+      if(c==='too_large'){msg('Demasiado grande.');}
+      else if(c==='rate_limited'){msg('Demasiadas publicações seguidas. Espera um pouco.');}
+      else msg('Não foi possível publicar ('+(c||'erro')+').');
+      ov.querySelectorAll('button').forEach(function(b){b.disabled=false;});
+    });
+  }
+  function wire(){
+    document.getElementById('ax').onclick=function(){ov.classList.remove('open');};
+    var sel=document.getElementById('am');
+    sel.onchange=function(){document.getElementById('anw').style.display=sel.value==='__new'?'block':'none';};
+    document.getElementById('aadd').onclick=function(){
+      readForm();
+      var name=sel.value;
+      if(name==='__new'){name=document.getElementById('an').value.trim(); if(!name){msg('Indica o nome do meio.');return;}}
+      var prog=document.getElementById('ap').value.trim()||'Entrevista';
+      var date=document.getElementById('ad').value||nowLocal(); date=date+':00';
+      var m=draft.media.filter(function(x){return x.name===name;})[0];
+      if(m) m.count++; else draft.media.push({name:name,count:1});
+      draft.total++; draft.last=date;
+      draft.log.push({date:date,media:name});
+      draft.interviews=draft.interviews||[];
+      draft.interviews.push({n:draft.interviews.reduce(function(a,x){return Math.max(a,x.n||0);},0)+1,date:date.slice(0,10),canal:name,prog:prog});
+      if(draft.log.length>300) draft.log=draft.log.slice(-300);
+      publish();
+    };
+    document.getElementById('aundo').onclick=function(){
+      readForm();
+      var e=draft.log.pop(); if(!e) return;
+      if(draft.interviews&&draft.interviews.length) draft.interviews.pop();
+      var m=draft.media.filter(function(x){return x.name===e.media;})[0];
+      if(m&&m.count>0) m.count--;
+      if(draft.total>0) draft.total--;
+      var prev=draft.log[draft.log.length-1]; if(prev) draft.last=prev.date;
+      publish();
+    };
+    document.getElementById('asave').onclick=function(){readForm();publish();};
+    ov.querySelectorAll('[data-md]').forEach(function(b){b.onclick=function(){readForm();draft.media.splice(+b.dataset.md,1);draw();msg('Meio removido — carrega em Guardar para publicar.');};});
+  }
+  btn.onclick=function(){draft=JSON.parse(JSON.stringify(S));draw();ov.classList.add('open');};
+}
+
+})();
+</script>
+</body>
+</html>
